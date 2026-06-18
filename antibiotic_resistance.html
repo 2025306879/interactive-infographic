@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rise of Antibiotic Resistance</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { 
+            font-family: 'Lora', serif; 
+            background: linear-gradient(180deg, #fdfcf8 0%, #f4f7f6 100%); 
+            color: #1e293b; 
+            overflow-x: hidden; 
+        }
+        
+        /* Technical medical blueprint background grid pattern */
+        body::before {
+            content: ''; position: fixed; inset: 0; z-index: -1; opacity: 0.04; pointer-events: none;
+            background-image: 
+                radial-gradient(#1e293b 1.2px, transparent 1.2px),
+                linear-gradient(to right, rgba(30, 41, 59, 0.4) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.4) 1px, transparent 1px);
+            background-size: 20px 20px, 80px 80px, 80px 80px;
+        }
+
+        /* Floating Background Bacteria Effects */
+        .bg-bacteria { position: fixed; border-radius: 50%; opacity: 0.04; z-index: -1; pointer-events: none; filter: blur(4px); }
+        .bg-bac-1 { width: 100px; height: 100px; background: #f43f5e; top: 10%; left: 5%; animation: floatBac 20s infinite alternate linear; }
+        .bg-bacteria-mid { width: 150px; height: 150px; background: #1e293b; top: 60%; right: 10%; animation: floatBac 25s infinite alternate-reverse linear; }
+        .bg-bac-3 { width: 80px; height: 80px; background: #f43f5e; bottom: 10%; left: 20%; animation: floatBac 18s infinite alternate linear; }
+        @keyframes floatBac { 0% { transform: translate(0, 0) rotate(0deg); } 100% { transform: translate(100px, 100px) rotate(360deg); } }
+
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: -0.02em; }
+        
+        /* Motion Animations */
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .animate-fade-in { animation: fadeIn 1s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Shimmer Effect */
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        .shimmer-text { background: linear-gradient(90deg, #1e293b 0%, #f43f5e 50%, #1e293b 100%); background-size: 200% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 4s infinite linear; }
+
+        #progress-bar { height: 4px; background: #f43f5e; position: fixed; top: 0; left: 0; width: 0%; z-index: 1000; transition: width 0.2s; }
+        
+        .slide-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; }
+        .slide-content.active { max-height: 800px; }
+        
+        .modal-backdrop { display: none; backdrop-filter: blur(8px); background: rgba(30, 41, 59, 0.6); }
+        .modal-backdrop.active { display: flex; }
+
+        .perspective-container { perspective: 1000px; }
+        .flip-card { transition: transform 0.6s; transform-style: preserve-3d; cursor: pointer; }
+        .perspective-container:hover .flip-card { transform: rotateY(180deg); }
+        .flip-front, .flip-back { backface-visibility: hidden; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 12px; }
+        .flip-back { transform: rotateY(180deg); display: flex; align-items: center; justify-content: center; padding: 20px; }
+        
+        /* Custom Tooltip */
+        .hotspot-tooltip { visibility: hidden; opacity: 0; transition: opacity 0.3s; }
+        .hotspot-container:hover .hotspot-tooltip { visibility: visible; opacity: 1; }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Faint Medical Watermark Icons (Extremely low opacity to keep design neat and clinical) -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <i class="fa-solid fa-notes-medical absolute text-[14rem] text-slate-800 opacity-[0.03]" style="top: 8%; right: -2%; transform: rotate(15deg);"></i>
+        <i class="fa-solid fa-heart-pulse absolute text-[18rem] text-slate-800 opacity-[0.03]" style="top: 38%; left: -5%; transform: rotate(-10deg);"></i>
+        <i class="fa-solid fa-prescription-bottle-medical absolute text-[12rem] text-slate-800 opacity-[0.03]" style="top: 62%; right: -4%; transform: rotate(-20deg);"></i>
+        <i class="fa-solid fa-dna absolute text-[22rem] text-slate-800 opacity-[0.03]" style="bottom: 5%; left: -6%; transform: rotate(35deg);"></i>
+        <i class="fa-solid fa-stethoscope absolute text-[15rem] text-slate-800 opacity-[0.03]" style="bottom: 25%; right: 15%; transform: rotate(45deg);"></i>
+    </div>
+
+    <!-- Background Bacteria Animations -->
+    <div class="bg-bacteria bg-bac-1"></div>
+    <div class="bg-bacteria bg-bacteria-mid"></div>
+    <div class="bg-bacteria bg-bac-3"></div>
+
+    <div id="progress-bar"></div>
+
+    <!-- HEADER -->
+    <header class="py-24 px-6 text-center border-b border-slate-200/60 animate-fade-in relative overflow-hidden">
+        <h1 class="text-5xl md:text-8xl font-black mb-6 leading-tight text-slate-900 shimmer-text">The Rise of <br><span>Antibiotic Resistance</span></h1>
+        <div class="w-24 h-1 bg-[#f43f5e] mx-auto rounded-full animate-pulse"></div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-16 space-y-24 relative z-10">
+        
+        <!-- SECTION 1: DEFINITION -->
+        <section class="grid md:grid-cols-2 gap-12 items-center animate-fade-in">
+            <div class="space-y-6">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-microscope text-[#f43f5e] text-3xl animate-bounce"></i>
+                    <h2 class="text-4xl font-black text-slate-900 border-l-4 border-[#f43f5e] pl-4">What is it?</h2>
+                </div>
+                <p class="text-lg leading-relaxed text-slate-700 italic">"Antibiotic resistance happens when antibiotics no longer work effectively to kill bacteria. Over time, bacteria adapt and become resistant to the medicine that was once able to destroy them."</p>
+            </div>
+            
+            <!-- INTERACTIVE HOTSPOT IMAGE -->
+            <div class="rounded-xl overflow-hidden shadow-2xl border border-slate-200 animate-float relative group">
+                <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=800&q=80" alt="Microscopic bacteria cultures" class="w-full h-80 object-cover hover:scale-105 transition-transform duration-700">
+                
+                <!-- Hotspot 1 -->
+                <div class="absolute top-1/4 left-1/3 hotspot-container cursor-pointer z-10">
+                    <span class="relative flex h-6 w-6">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-6 w-6 bg-white border-2 border-slate-900"></span>
+                    </span>
+                    <div class="hotspot-tooltip absolute top-8 -left-16 bg-slate-900 text-white text-xs p-3 rounded shadow-lg w-40 font-sans font-bold">
+                        Weak bacteria dying from the medicine.
+                    </div>
+                </div>
+
+                <!-- Hotspot 2 -->
+                <div class="absolute top-1/2 right-1/4 hotspot-container cursor-pointer z-10">
+                    <span class="relative flex h-6 w-6">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f43f5e] opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-6 w-6 bg-[#f43f5e] border-2 border-white"></span>
+                    </span>
+                    <div class="hotspot-tooltip absolute top-8 -left-16 bg-[#f43f5e] text-white text-xs p-3 rounded shadow-lg w-40 font-sans font-bold">
+                        Superbug! It survives and adapts.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: FLOWCHART -->
+        <section class="animate-fade-in">
+            <h2 class="text-4xl font-black text-center mb-16 uppercase tracking-widest text-slate-900">How Superbugs Are Created</h2>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 relative">
+                
+                <!-- Step 1 -->
+                <div class="w-full md:w-1/4 p-6 bg-white border border-slate-200 rounded-lg text-center hover:scale-105 transition-all duration-500 hover:shadow-xl hover:border-[#f43f5e] relative z-10">
+                    <i class="fa-solid fa-pills text-[#f43f5e] text-4xl mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">1. Antibiotics Used</h3>
+                    <p class="text-sm text-slate-600">Patient takes medication.</p>
+                </div>
+                <i class="fa-solid fa-arrow-right text-slate-300 text-2xl hidden md:block animate-pulse"></i>
+
+                <!-- Step 2 -->
+                <div class="w-full md:w-1/4 p-6 bg-white border border-slate-200 rounded-lg text-center hover:scale-105 transition-all duration-500 hover:shadow-xl hover:border-[#f43f5e] relative z-10">
+                    <i class="fa-solid fa-shield-virus text-[#f43f5e] text-4xl mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">2. Some Survive</h3>
+                    <p class="text-sm text-slate-600">Strongest bacteria do not die.</p>
+                </div>
+                <i class="fa-solid fa-arrow-right text-slate-300 text-2xl hidden md:block animate-pulse"></i>
+
+                <!-- Step 3 -->
+                <div class="w-full md:w-1/4 p-6 bg-white border border-slate-200 rounded-lg text-center hover:scale-105 transition-all duration-500 hover:shadow-xl hover:border-[#f43f5e] relative z-10">
+                    <i class="fa-solid fa-dna text-[#f43f5e] text-4xl mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">3. Adaptation</h3>
+                    <p class="text-sm text-slate-600">Surviving bacteria adapt their DNA.</p>
+                </div>
+                <i class="fa-solid fa-arrow-right text-slate-300 text-2xl hidden md:block animate-pulse"></i>
+
+                <!-- Step 4 -->
+                <div class="w-full md:w-1/4 p-6 bg-white border border-slate-200 rounded-lg text-center hover:scale-105 transition-all duration-500 hover:shadow-xl hover:border-[#f43f5e] relative z-10">
+                    <i class="fa-solid fa-biohazard text-[#f43f5e] text-4xl mb-4"></i>
+                    <h3 class="font-bold text-lg mb-2">4. Multiplication</h3>
+                    <p class="text-sm text-slate-600">Resistant superbugs multiply rapidly.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: CAUSES -->
+        <section class="animate-fade-in">
+            <h2 class="text-4xl font-black mb-16 text-center uppercase tracking-widest text-slate-900">Main Causes</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div onclick="openModal('modal-overuse')" class="cursor-pointer group relative overflow-hidden rounded-lg h-64 border border-slate-200 shadow-lg hover:scale-[1.02] transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-slate-900/40 flex items-center justify-center text-3xl font-black text-white uppercase group-hover:bg-slate-900/20 transition-all"><i class="fa-solid fa-hand-pointer mr-3 text-[#f43f5e] opacity-0 group-hover:opacity-100 transition-opacity"></i> Overuse</div>
+                </div>
+                <div onclick="openModal('modal-misuse')" class="cursor-pointer group relative overflow-hidden rounded-lg h-64 border border-slate-200 shadow-lg hover:scale-[1.02] transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-slate-900/40 flex items-center justify-center text-3xl font-black text-white uppercase group-hover:bg-slate-900/20 transition-all"><i class="fa-solid fa-hand-pointer mr-3 text-[#f43f5e] opacity-0 group-hover:opacity-100 transition-opacity"></i> Misuse</div>
+                </div>
+                <div onclick="openModal('modal-selfmed')" class="cursor-pointer group relative overflow-hidden rounded-lg h-64 border border-slate-200 shadow-lg hover:scale-[1.02] transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-slate-900/40 flex items-center justify-center text-3xl font-black text-white uppercase group-hover:bg-slate-900/20 transition-all"><i class="fa-solid fa-hand-pointer mr-3 text-[#f43f5e] opacity-0 group-hover:opacity-100 transition-opacity"></i> Self-Medication</div>
+                </div>
+                <div onclick="openModal('modal-incomplete')" class="cursor-pointer group relative overflow-hidden rounded-lg h-64 border border-slate-200 shadow-lg hover:scale-[1.02] transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-slate-900/40 flex items-center justify-center text-3xl font-black text-white uppercase group-hover:bg-slate-900/20 transition-all"><i class="fa-solid fa-hand-pointer mr-3 text-[#f43f5e] opacity-0 group-hover:opacity-100 transition-opacity"></i> Incomplete Treatment</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE COUNTER (ENHANCED ELEMENT) -->
+        <section id="stats-section" class="py-12 px-8 bg-[#f43f5e] rounded-xl text-white shadow-2xl relative overflow-hidden text-center max-w-3xl mx-auto">
+            <i class="fa-solid fa-globe absolute opacity-10 -right-10 -top-10 text-9xl"></i>
+            
+            <div class="relative z-10">
+                <h3 class="font-bold uppercase tracking-widest mb-2 text-sm text-pink-200">The Global Threat</h3>
+                <div class="text-6xl md:text-7xl font-black font-sans mb-4 flex justify-center items-center">
+                    <span id="death-counter">0</span><span>+</span>
+                </div>
+                <p class="text-xl italic font-serif">people die every year due to drug-resistant diseases.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 4: EFFECTS -->
+        <section class="space-y-4 animate-fade-in">
+            <h2 class="text-4xl font-black text-center mb-12 uppercase tracking-widest text-slate-900">Why is it Dangerous?</h2>
+            
+            <div class="bg-white border border-slate-200 rounded shadow-sm hover:border-[#f43f5e] transition-all hover:shadow-md">
+                <button onclick="toggleAccordion(this)" class="w-full text-left p-6 font-black text-xl uppercase flex justify-between items-center group">
+                    <span>Harder to treat infections</span> <i class="fa-solid fa-chevron-down text-[#f43f5e] transition-transform duration-300 icon-arrow"></i>
+                </button>
+                <div class="slide-content px-6 text-slate-700 italic border-t border-slate-100">
+                    <div class="py-6 flex flex-col md:flex-row gap-6 items-center">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=400&q=80" alt="Lab Testing" class="w-full md:w-1/3 h-40 object-cover rounded-lg shadow-md">
+                        <div>
+                            <p class="text-lg leading-relaxed text-slate-900">Standard medications fail, forcing doctors to use more toxic, experimental alternatives.</p>
+                            <ul class="mt-4 space-y-2 text-sm not-italic font-sans list-disc pl-5">
+                                <li>Infections stay in the body longer.</li>
+                                <li>Higher risk during surgeries.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded shadow-sm hover:border-[#f43f5e] transition-all hover:shadow-md">
+                <button onclick="toggleAccordion(this)" class="w-full text-left p-6 font-black text-xl uppercase flex justify-between items-center group">
+                    <span>Medical Complications & Costs</span> <i class="fa-solid fa-chevron-down text-[#f43f5e] transition-transform duration-300 icon-arrow"></i>
+                </button>
+                <div class="slide-content px-6 text-slate-700 italic border-t border-slate-100">
+                    <div class="py-6 flex flex-col md:flex-row gap-6 items-center">
+                        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=400&q=80" alt="Hospital Ward" class="w-full md:w-1/3 h-40 object-cover rounded-lg shadow-md">
+                        <div>
+                            <p class="text-lg leading-relaxed text-slate-900">Resistant infections lead to longer hospital stays and a massive healthcare burden.</p>
+                            <ul class="mt-4 space-y-2 text-sm not-italic font-sans list-disc pl-5">
+                                <li>Requires extended intensive care.</li>
+                                <li>Much higher medical costs for families.</li>
+                                <li>Higher death rates overall.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BRANCHING TREATMENT SCENARIO SIMULATOR -->
+            <div class="bg-white border border-slate-200 rounded-xl shadow-lg p-8 mt-12 relative overflow-hidden">
+                <div class="absolute -right-10 -top-10 opacity-5 pointer-events-none">
+                    <i class="fa-solid fa-flask text-[15rem]"></i>
+                </div>
+                
+                <h3 class="text-3xl font-black uppercase text-slate-900 mb-2 flex items-center gap-3 relative z-10">
+                    <i class="fa-solid fa-code-branch text-[#f43f5e]"></i> The Treatment Choice
+                </h3>
+                <p class="text-slate-600 mb-8 italic relative z-10 font-serif">Make decisions about your treatment and watch how the bacteria react to your choices in real-time.</p>
+                
+                <!-- Visualization Area -->
+                <div id="sim-container" class="h-64 bg-slate-900 rounded-xl relative overflow-hidden flex flex-wrap content-start justify-center p-6 gap-4 border border-slate-700 shadow-inner z-10 transition-colors duration-1000">
+                    <!-- JS will inject bacteria here -->
+                </div>
+                
+                <!-- Controls -->
+                <div class="mt-8 relative z-10">
+                    <div class="p-6 rounded-lg bg-slate-50 border border-slate-200 min-h-[7rem] flex flex-col items-center justify-center shadow-inner">
+                        <p id="sim-text" class="font-bold text-lg text-slate-800 text-center mb-6 transition-all duration-300"></p>
+                        <div id="sim-controls" class="flex flex-wrap gap-4 w-full justify-center">
+                            <!-- Buttons injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: PREVENTION & INTERACTIVE QUIZ (NEW ELEMENT) -->
+        <section class="py-16 bg-slate-900 rounded-xl p-8 animate-fade-in relative overflow-hidden shadow-2xl">
+            <i class="fa-solid fa-shield-halved absolute -left-10 -bottom-10 text-[20rem] text-slate-800 opacity-50 pointer-events-none"></i>
+            
+            <h2 class="text-4xl font-black text-center mb-12 uppercase tracking-widest text-white relative z-10">How to Prevent It</h2>
+            
+            <!-- Existing Flip Cards -->
+            <div class="grid md:grid-cols-3 gap-6 relative z-10 mb-12">
+                <div class="perspective-container h-48 group">
+                    <div class="flip-card w-full h-full relative shadow-lg">
+                        <div class="flip-front bg-white p-6 flex flex-col items-center justify-center gap-4 border border-slate-200 rounded-lg">
+                            <i class="fa-solid fa-user-doctor text-[#f43f5e] text-3xl animate-bounce"></i>
+                            <p class="font-bold text-center text-sm">Only take prescribed antibiotics.</p>
+                        </div>
+                        <div class="flip-back bg-[#f43f5e] text-white rounded-lg">
+                            <p class="text-center font-bold px-4 text-sm">Professional doctors know the correct drug for the specific bacteria.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="perspective-container h-48 group">
+                    <div class="flip-card w-full h-full relative shadow-lg">
+                        <div class="flip-front bg-white p-6 flex flex-col items-center justify-center gap-4 border border-slate-200 rounded-lg">
+                            <i class="fa-solid fa-clock text-[#f43f5e] text-3xl animate-spin-slow"></i>
+                            <p class="font-bold text-center text-sm">Always finish the full medication.</p>
+                        </div>
+                        <div class="flip-back bg-[#f43f5e] text-white rounded-lg">
+                            <p class="text-center font-bold px-4 text-sm">Stopping early leaves survivors behind. Kill all the bacteria.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="perspective-container h-48 group">
+                    <div class="flip-card w-full h-full relative shadow-lg">
+                        <div class="flip-front bg-white p-6 flex flex-col items-center justify-center gap-4 border border-slate-200 rounded-lg">
+                            <i class="fa-solid fa-bullhorn text-[#f43f5e] text-3xl animate-pulse"></i>
+                            <p class="font-bold text-center text-sm">Increase public awareness.</p>
+                        </div>
+                        <div class="flip-back bg-[#f43f5e] text-white rounded-lg">
+                            <p class="text-center font-bold px-4 text-sm">Help others understand so they don't misuse medicine.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Interactive Quiz Element -->
+            <div class="bg-white rounded-lg p-6 relative z-10 mx-auto max-w-2xl border-t-4 border-[#f43f5e] shadow-xl">
+                <h3 class="font-black text-xl text-slate-900 mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-question text-[#f43f5e]"></i> Test Your Knowledge</h3>
+                <p class="text-base text-slate-800 mb-4 font-bold">Scenario: You feel better after 3 days of a 7-day antibiotic course. What should you do?</p>
+                <div class="space-y-3" id="quiz-options">
+                    <button onclick="checkAnswer(false, this)" class="w-full text-left p-4 border-2 border-slate-200 rounded hover:border-[#f43f5e] transition-colors font-medium text-slate-700 bg-slate-50 cursor-pointer">A. Stop taking them to save the rest for later.</button>
+                    <button onclick="checkAnswer(true, this)" class="w-full text-left p-4 border-2 border-slate-200 rounded hover:border-[#f43f5e] transition-colors font-medium text-slate-700 bg-slate-50 cursor-pointer">B. Finish the entire 7-day course.</button>
+                </div>
+                <div id="quiz-feedback" class="mt-4 p-4 rounded hidden text-sm font-bold border"></div>
+            </div>
+        </section>
+
+        <!-- REFERENCES -->
+        <section class="pt-12 pb-8 animate-fade-in">
+            <h3 class="text-lg font-black text-slate-800 mb-6 uppercase tracking-widest flex items-center gap-3">
+                <i class="fa-solid fa-book text-[#2dd4bf]"></i> REFERENCES & SOURCES
+            </h3>
+            <div class="bg-[#151e2b] rounded-xl p-8 shadow-xl border border-slate-700/50">
+                <ul class="space-y-4 text-slate-300 text-sm md:text-base font-medium tracking-wide">
+                    <li>1. World Health Organization (2023). <a href="https://www.who.int/health-topics/antimicrobial-resistance" target="_blank" class="italic hover:text-[#f43f5e] transition-colors">Antimicrobial Resistance.</a></li>
+                    <li>2. Centers for Disease Control and Prevention (2022). <a href="https://www.cdc.gov/antimicrobial-resistance/about/index.html" target="_blank" class="italic hover:text-[#f43f5e] transition-colors">About Antimicrobial Resistance.</a></li>
+                    <li>3. World Health Organization Europe (2022). <a href="https://www.who.int/europe/news-room/fact-sheets/item/antimicrobial-resistance" target="_blank" class="italic hover:text-[#f43f5e] transition-colors">Antimicrobial Resistance Fact Sheet.</a></li>
+                    <li>4. Arxiv Preprints (2019). <a href="https://arxiv.org/abs/1903.03486" target="_blank" class="italic hover:text-[#f43f5e] transition-colors">Clinical Update: Malaysia.</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODALS -->
+    <div id="modal-overuse" class="modal-backdrop fixed inset-0 z-[2000] items-center justify-center p-4" onclick="closeModal('modal-overuse')">
+        <div class="bg-white p-10 max-w-md rounded-lg shadow-2xl animate-fade-in border-t-8 border-[#f43f5e]" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-black text-slate-900">Overuse</h2>
+                <button onclick="closeModal('modal-overuse')" class="text-slate-400 hover:text-[#f43f5e]"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+            <p class="text-slate-700">Many prescribed antibiotics are not needed. Constant exposure forces bacteria to evolve rapidly to survive.</p>
+        </div>
+    </div>
+    <div id="modal-misuse" class="modal-backdrop fixed inset-0 z-[2000] items-center justify-center p-4" onclick="closeModal('modal-misuse')">
+        <div class="bg-white p-10 max-w-md rounded-lg shadow-2xl animate-fade-in border-t-8 border-[#f43f5e]" onclick="event.stopPropagation()">
+             <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-black text-slate-900">Misuse</h2>
+                <button onclick="closeModal('modal-misuse')" class="text-slate-400 hover:text-[#f43f5e]"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+            <p class="text-slate-700">Using antibiotics for viruses (like the flu) does not work. It only kills good bacteria, leaving space for superbugs.</p>
+        </div>
+    </div>
+    <div id="modal-selfmed" class="modal-backdrop fixed inset-0 z-[2000] items-center justify-center p-4" onclick="closeModal('modal-selfmed')">
+        <div class="bg-white p-10 max-w-md rounded-lg shadow-2xl animate-fade-in border-t-8 border-[#f43f5e]" onclick="event.stopPropagation()">
+             <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-black text-slate-900">Self-Medication</h2>
+                <button onclick="closeModal('modal-selfmed')" class="text-slate-400 hover:text-[#f43f5e]"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+            <p class="text-slate-700">Taking medicine without a doctor's prescription leads to the wrong dose. This breeds stronger resistant bacteria.</p>
+        </div>
+    </div>
+    <div id="modal-incomplete" class="modal-backdrop fixed inset-0 z-[2000] items-center justify-center p-4" onclick="closeModal('modal-incomplete')">
+        <div class="bg-white p-10 max-w-md rounded-lg shadow-2xl animate-fade-in border-t-8 border-[#f43f5e]" onclick="event.stopPropagation()">
+             <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-black text-slate-900">Incomplete Treatment</h2>
+                <button onclick="closeModal('modal-incomplete')" class="text-slate-400 hover:text-[#f43f5e]"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            </div>
+            <p class="text-slate-700">Stopping medicine early because you feel better kills weak bacteria, but allows the strongest superbugs to survive.</p>
+        </div>
+    </div>
+
+    <script>
+        // Progress Bar
+        window.onscroll = () => {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('progress-bar').style.width = (winScroll / height) * 100 + "%";
+        };
+
+        // Accordion Logic
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.icon-arrow');
+            const isOpen = content.classList.contains('active');
+            
+            // Close all
+            document.querySelectorAll('.slide-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.icon-arrow').forEach(el => el.style.transform = 'rotate(0deg)');
+            
+            // Open clicked
+            if (!isOpen) {
+                content.classList.add('active');
+                icon.style.transform = 'rotate(180deg)';
+                setTimeout(() => btn.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+            }
+        }
+
+        // Modal Logic
+        function openModal(id) { document.getElementById(id).classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        // Interactive Quiz Logic
+        function checkAnswer(isCorrect, btn) {
+            const buttons = document.querySelectorAll('#quiz-options button');
+            buttons.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('hover:border-[#f43f5e]', 'cursor-pointer');
+                b.classList.add('opacity-50');
+            });
+            btn.classList.remove('opacity-50');
+            
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden');
+            
+            if(isCorrect) {
+                btn.classList.add('border-green-500', 'bg-green-100');
+                feedback.classList.add('bg-green-100', 'text-green-800', 'border-green-300');
+                feedback.innerHTML = '<i class="fa-solid fa-check-circle text-lg mr-2"></i> Correct! If you stop early, the strongest bacteria survive and become harder to treat next time.';
+            } else {
+                btn.classList.add('border-red-500', 'bg-red-100');
+                feedback.classList.add('bg-red-100', 'text-red-800', 'border-red-300');
+                feedback.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-lg mr-2"></i> Incorrect! Stopping early leaves survivors behind. These survivors mutate into superbugs that can cause dangerous, untreatable infections later.';
+            }
+        }
+
+        // Interactive Number Counter Animation
+        const counterElement = document.getElementById('death-counter');
+        const statsSection = document.getElementById('stats-section');
+        let hasCounted = false;
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !hasCounted) {
+                hasCounted = true;
+
+                // Trigger Number Animation
+                let count = 0;
+                const target = 700000;
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+
+                const updateCounter = () => {
+                    count += increment;
+                    if (count < target) {
+                        counterElement.innerText = Math.floor(count).toLocaleString();
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counterElement.innerText = target.toLocaleString();
+                    }
+                };
+                updateCounter();
+            }
+        }, { threshold: 0.5 });
+
+        observer.observe(statsSection);
+
+        // Interactive Simulator Logic - Branching Narrative Choice Adventure
+        const simContainer = document.getElementById('sim-container');
+        const simText = document.getElementById('sim-text');
+        const simControls = document.getElementById('sim-controls');
+
+        function runSimState(state) {
+            if (!simContainer) return;
+            simContainer.innerHTML = ''; 
+            let normalCount = 0;
+            let superbugCount = 0;
+            let message = "";
+            let textColor = "";
+            let buttons = "";
+
+            simContainer.classList.remove('bg-green-900', 'bg-red-950');
+            simContainer.classList.add('bg-slate-900');
+
+            if (state === 'start') {
+                normalCount = 40;
+                superbugCount = 1;
+                message = "Day 1: You have a bacterial infection. A rare 'superbug' is hiding among the normal bacteria.";
+                textColor = "text-slate-700";
+                buttons = `<button onclick="runSimState('day4')" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-black rounded shadow-lg transition-transform hover:-translate-y-1 uppercase tracking-wide text-sm"><i class="fa-solid fa-pills mr-2"></i> Start Antibiotics</button>`;
+            } else if (state === 'day4') {
+                normalCount = 5;
+                superbugCount = 2;
+                message = "Day 4: The medicine is working! You feel much better. Weak bacteria are dying, but the superbug remains.";
+                textColor = "text-blue-600";
+                buttons = `
+                    <button onclick="runSimState('relapse')" class="px-4 py-3 bg-yellow-500 hover:bg-yellow-600 text-white font-black rounded shadow-lg transition-transform hover:-translate-y-1 uppercase tracking-wide text-xs"><i class="fa-solid fa-hand text-sm mr-1"></i> Stop Medicine</button>
+                    <button onclick="runSimState('cured')" class="px-4 py-3 bg-green-600 hover:bg-green-700 text-white font-black rounded shadow-lg transition-transform hover:-translate-y-1 uppercase tracking-wide text-xs"><i class="fa-solid fa-check-double text-sm mr-1"></i> Finish Course</button>
+                `;
+            } else if (state === 'cured') {
+                normalCount = 0;
+                superbugCount = 0;
+                message = "Day 7: Infection cleared! You finished the course and killed the remaining strong bacteria. No superbugs left!";
+                textColor = "text-green-600";
+                simContainer.classList.remove('bg-slate-900');
+                simContainer.classList.add('bg-green-900');
+                simContainer.innerHTML = '<div class="absolute inset-0 flex items-center justify-center animate-fade-in"><i class="fa-solid fa-shield-heart text-6xl text-green-400 animate-pulse"></i></div>';
+                buttons = `<button onclick="runSimState('start')" class="px-6 py-3 bg-slate-800 hover:bg-slate-900 text-white font-black rounded shadow-lg transition-transform hover:-translate-y-1 uppercase tracking-wide text-sm"><i class="fa-solid fa-rotate-left mr-2"></i> Play Again</button>`;
+            } else if (state === 'relapse') {
+                normalCount = 0;
+                superbugCount = 35;
+                message = "Day 14: RELAPSE! You stopped early. The superbugs survived, multiplied, and are now resistant to the medicine.";
+                textColor = "text-[#f43f5e]";
+                simContainer.classList.remove('bg-slate-900');
+                simContainer.classList.add('bg-red-950');
+                buttons = `<button onclick="runSimState('start')" class="px-6 py-3 bg-slate-800 hover:bg-slate-900 text-white font-black rounded shadow-lg transition-transform hover:-translate-y-1 uppercase tracking-wide text-sm"><i class="fa-solid fa-rotate-left mr-2"></i> Try Again</button>`;
+            }
+
+            // Add normal bacteria (only if not cured)
+            if (state !== 'cured') {
+                for(let i=0; i<normalCount; i++) {
+                    const delay = Math.random() * 2;
+                    simContainer.innerHTML += `<i class="fa-solid fa-bacterium text-blue-400 text-3xl opacity-80" style="animation: float ${2 + delay}s ease-in-out infinite;"></i>`;
+                }
+                // Add superbugs
+                for(let i=0; i<superbugCount; i++) {
+                    const delay = Math.random() * 2;
+                    simContainer.innerHTML += `<i class="fa-solid fa-bacterium text-[#f43f5e] text-4xl drop-shadow-[0_0_8px_rgba(244,63,94,0.8)]" style="animation: pulse ${1.5 + delay}s infinite;"></i>`;
+                }
+            }
+            
+            simText.className = `font-bold text-lg transition-all duration-300 text-center mb-6 ${textColor}`;
+            simText.innerText = message;
+            simControls.innerHTML = buttons;
+        }
+
+        // Initialize Simulator
+        if (simContainer) {
+            runSimState('start');
+        }
+
+    </script>
+</body>
+</html>
